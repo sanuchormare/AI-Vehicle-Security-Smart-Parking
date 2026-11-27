@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Smart Parking - Admin Dashboard
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            AI Smart Parking<br>
+            Admin Panel
+        </div>
+
+
+        <ul class="menu">
+
+            <li>
+                <a
+                    href="#"
+                    id="dashboardMenu"
+                    class="menu-link"
+                >
+                    Dashboard
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="residentsMenu"
+                    class="menu-link"
+                >
+                    Residents
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="vehiclesMenu"
+                    class="menu-link"
+                >
+                    Vehicles
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="guestRequestsMenu"
+                    class="menu-link"
+                >
+                    Guest Requests
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="parkingManagementMenu"
+                    class="menu-link"
+                >
+                    Parking Management
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="entryExitRecordsMenu"
+                    class="menu-link"
+                >
+                    Entry / Exit Records
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="parkingViolationsMenu"
+                    class="menu-link"
+                >
+                    Parking Violations
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="analyticsForecastingMenu"
+                    class="menu-link"
+                >
+                    Analytics & Forecasting
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="reportsMenu"
+                    class="menu-link"
+                >
+                    Reports
+                </a>
+            </li>
+
+
+            <li>
+                <a
+                    href="#"
+                    id="adminSettingsMenu"
+                    class="menu-link"
+                >
+                    Admin Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main
+        class="main"
+        id="dashboardMain"
+    >
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================== -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+                <p>
+                    AI-Based Vehicle Security & Smart Parking
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <button
+                    type="button"
+                    id="openResidentBtn"
+                    class="add-resident-btn"
+                >
+                    + Add Resident
+                </button>
+
+
+                <span class="admin-name">
+                    Administrator
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             STATISTICS CARDS
+        ================================================== -->
+
+        <div class="cards">
+
+
+            <!-- TOTAL RESIDENTS -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Total Residents
+                </div>
+
+                <div
+                    class="card-value"
+                    id="totalResidents"
+                >
+                    0
+                </div>
+
+                <div class="card-footer">
+                    Registered residents
+                </div>
+
+            </div>
+
+
+
+            <!-- REGISTERED VEHICLES -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Registered Vehicles
+                </div>
+
+                <div
+                    class="card-value"
+                    id="registeredVehicles"
+                >
+                    0
+                </div>
+
+                <div class="card-footer">
+                    Active vehicles
+                </div>
+
+            </div>
+
+
+
+            <!-- VEHICLES INSIDE -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Vehicles Inside
+                </div>
+
+                <div
+                    class="card-value"
+                    id="vehiclesInside"
+                >
+                    0
+                </div>
+
+                <div class="card-footer">
+                    Currently parked
+                </div>
+
+            </div>
+
+
+
+            <!-- AVAILABLE SLOTS -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Available Slots
+                </div>
+
+                <div
+                    class="card-value"
+                    id="availableSlots"
+                >
+                    0
+                </div>
+
+                <div class="card-footer">
+                    Parking availability
+                </div>
+
+            </div>
+
+
+
+            <!-- OCCUPIED SLOTS -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Occupied Slots
+                </div>
+
+                <div
+                    class="card-value"
+                    id="occupiedSlots"
+                >
+                    0
+                </div>
+
+                <div class="card-footer">
+                    Currently occupied
+                </div>
+
+            </div>
+
+
+
+            <!-- TODAY ENTRIES -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Today's Entries
+                </div>
+
+                <div
+                    class="card-value"
+                    id="todayEntries"
+                >
+                    0
+                </div>
+
+                <div class="card-footer">
+                    Vehicle entries today
+                </div>
+
+            </div>
+
+
+
+            <!-- TODAY EXITS -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Today's Exits
+                </div>
+
+                <div
+                    class="card-value"
+                    id="todayExits"
+                >
+                    0
+                </div>
+
+                <div class="card-footer">
+                    Vehicle exits today
+                </div>
+
+            </div>
+
+
+
+            <!-- PARKING VIOLATIONS -->
+
+            <div class="card">
+
+                <div class="card-title">
+                    Parking Violations
+                </div>
+
+                <div
+                    class="card-value"
+                    id="parkingViolations"
+                >
+                    0
+                </div>
+
+                <div class="card-footer">
+                    Recorded violations
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CURRENTLY PARKED VEHICLES
+        ================================================== -->
+
+        <div class="section active-parking-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>
+                        Currently Parked Vehicles
+                    </h2>
+
+                    <p>
+                        Vehicles currently inside the parking area
+                    </p>
+
+                </div>
+
+
+                <div class="live-status">
+
+                    <span class="live-dot"></span>
+
+                    <span>
+                        Live
+                    </span>
+
+                    <span id="activeParkingCount">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="active-parking-table-wrapper">
+
+                <table class="active-parking-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Vehicle Number
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Owner / Guest
+                            </th>
+
+                            <th>
+                                Flat
+                            </th>
+
+                            <th>
+                                Parking Slot
+                            </th>
+
+                            <th>
+                                Entry Time
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="activeParkingList">
+
+                        <tr>
+
+                            <td
+                                colspan="8"
+                                class="empty-parking-message"
+                            >
+                                Loading currently parked vehicles...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             LOWER SECTIONS
+        ================================================== -->
+
+        <div class="sections">
+
+
+            <!-- PARKING OCCUPANCY -->
+
+            <div class="section">
+
+                <h2>
+                    Parking Occupancy
+                </h2>
+
+
+                <div class="parking-grid">
+
+                    <div class="slot">
+                        P-01
+                    </div>
+
+                    <div class="slot">
+                        P-02
+                    </div>
+
+                    <div class="slot">
+                        P-03
+                    </div>
+
+                    <div class="slot">
+                        P-04
+                    </div>
+
+                    <div class="slot">
+                        P-05
+                    </div>
+
+                    <div class="slot">
+                        R-01
+                    </div>
+
+                    <div class="slot">
+                        R-02
+                    </div>
+
+                    <div class="slot">
+                        R-03
+                    </div>
+
+                    <div class="slot">
+                        R-04
+                    </div>
+
+                    <div class="slot">
+                        R-05
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- GUEST REQUESTS -->
+
+            <div class="section">
+
+                <h2>
+                    Guest Requests
+                </h2>
+
+                <p>
+
+                    Pending requests:
+
+                    <strong id="pendingRequests">
+                        0
+                    </strong>
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PARKING MANAGEMENT
+            ================================================== -->
+
+            <section
+                id="parkingManagementSection"
+                class="parking-management-page"
+            >
+
+                <div class="parking-management-header">
+
+                    <div>
+
+                        <h1>
+                            Parking Management
+                        </h1>
+
+                        <p>
+                            Monitor and manage parking slots
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="parkingManagementContent">
+
+                    <div class="parking-loading">
+                        Loading parking slots...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     ADD RESIDENT MODAL
+========================================================= -->
+
+<div
+    id="residentModal"
+    class="modal"
+>
+
+    <div class="modal-content">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <h2>
+                Add Resident
+            </h2>
+
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closeResidentModal()"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form id="residentForm">
+
+
+            <!-- RESIDENT INFORMATION -->
+
+            <h3>
+                Resident Information
+            </h3>
+
+
+            <div class="form-grid">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="residentName">
+                        Resident Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="residentName"
+                        name="name"
+                        placeholder="Enter resident name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- FLAT -->
+
+                <div class="form-group">
+
+                    <label for="flatNumber">
+                        Flat Number *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="flatNumber"
+                        name="flat_number"
+                        placeholder="Example: A-103"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phoneNumber">
+                        Phone Number *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phoneNumber"
+                        name="phone_number"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        placeholder="10 digit mobile number"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- VEHICLE INFORMATION -->
+
+            <h3>
+                Vehicle Information
+            </h3>
+
+
+            <div class="form-grid">
+
+
+                <!-- PLATE NUMBER -->
+
+                <div class="form-group">
+
+                    <label for="plateNumber">
+                        Vehicle Number *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="plateNumber"
+                        name="plate_number"
+                        placeholder="Example: MH12AB1234"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- VEHICLE TYPE -->
+
+                <div class="form-group">
+
+                    <label for="vehicleType">
+                        Vehicle Type *
+                    </label>
+
+                    <select
+                        id="vehicleType"
+                        name="vehicle_type"
+                        required
+                    >
+
+                        <option value="">
+                            Select Vehicle Type
+                        </option>
+
+                        <option value="CAR">
+                            Car
+                        </option>
+
+                        <option value="BIKE">
+                            Bike
+                        </option>
+
+                        <option value="SCOOTER">
+                            Scooter
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- VEHICLE MODEL -->
+
+                <div class="form-group">
+
+                    <label for="vehicleModel">
+                        Vehicle Model
+                    </label>
+
+                    <input
+                        type="text"
+                        id="vehicleModel"
+                        name="vehicle_model"
+                        placeholder="Example: Toyota"
+                    >
+
+                </div>
+
+
+
+                <!-- VEHICLE COLOR -->
+
+                <div class="form-group">
+
+                    <label for="vehicleColor">
+                        Vehicle Color
+                    </label>
+
+                    <input
+                        type="text"
+                        id="vehicleColor"
+                        name="vehicle_color"
+                        placeholder="Example: White"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PARKING INFORMATION -->
+
+            <h3>
+                Parking Information
+            </h3>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="parkingSlot">
+                        Permanent Parking Slot *
+                    </label>
+
+                    <select
+                        id="parkingSlot"
+                        name="parking_slot_id"
+                        required
+                    >
+
+                        <option value="">
+                            Loading available slots...
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="residentMessage"
+                class="resident-message"
+            ></div>
+
+
+
+            <!-- FORM BUTTONS -->
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeResidentModal()"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Add Resident
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script
+    src="{{ url_for('static', filename='dashboard.js') }}"
+></script>
+
+
+</body>
+
+</html>
